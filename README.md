@@ -1,58 +1,139 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Kelolaku: Sistem Manajemen Toko
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek Praktikum Pemrograman Basis Data berupa sistem informasi inventaris dan kasir berbasis web untuk mengelola data master, pengadaan barang, penerimaan barang, penjualan, retur, serta persetujuan transaksi.
 
-## About Laravel
+**Penyusun:** Faldian Adiwirangga Yudhistyra  
+**NIM:** 434251058
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Framework:** Laravel 13 (PHP >= 8.3)
+- **Database:** MariaDB / MySQL (`db_toko`)
+- **Tampilan:** Blade + Tabler UI (via CDN)
+- **Logika database:** View, Trigger, Stored Procedure, dan Function
+- **Tools pengembangan:** Composer, Git
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+### Autentikasi dan Hak Akses
+- Login multi-role: **Admin**, **Kasir**, dan **Gudang**
+- Pembatasan akses fitur berdasarkan role menggunakan middleware
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Operasional Toko
+- **Dashboard dan Kartu Stok:** ringkasan data toko dan riwayat stok barang
+- **Pengadaan Barang:** membuat, menambah/menghapus detail, dan membatalkan pengadaan; gudang dapat melihat rekap pengadaan secara read-only
+- **Penerimaan Barang:** membuat penerimaan dan menambah detail barang yang diterima
+- **Penjualan:** membuat transaksi penjualan, menambah/menghapus item, menyelesaikan transaksi, dan void penjualan (khusus admin)
+- **Retur Barang:** mengajukan retur beserta detail barang; persetujuan atau penolakan retur dilakukan oleh admin
+- **Pusat Persetujuan (Admin):** menyetujui/menolak pengajuan harga dan retur
+- **Data Master (Admin):** mengelola barang, satuan, vendor, margin penjualan, dan user
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Hak Akses per Modul
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Modul | Admin | Kasir | Gudang |
+| --- | :---: | :---: | :---: |
+| Dashboard & Kartu Stok | ✅ | ✅ | ✅ |
+| Penjualan | ✅ | ✅ | - |
+| Pengadaan (rekap) | ✅ | - | ✅ (read-only) |
+| Penerimaan Barang | ✅ | - | ✅ |
+| Retur Barang | ✅ | - | ✅ |
+| Void Penjualan, Pusat Persetujuan, Data Master | ✅ | - | - |
 
-## Agentic Development
+## Struktur Proyek
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+Kelolaku/
+├── app/Http/Controllers/        # Controller utama aplikasi
+├── database/sql/
+│   └── db_toko_dump.sql         # Dump database db_toko
+├── resources/views/             # Tampilan Blade per modul
+├── routes/web.php               # Definisi route dan middleware role
+├── .env.example                 # Contoh konfigurasi environment
+├── composer.json
+└── ...
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Instalasi
 
-## Contributing
+### Prasyarat
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP >= 8.3 beserta extension yang dibutuhkan Laravel
+- [Composer](https://getcomposer.org/)
+- MySQL/MariaDB (misalnya dari XAMPP atau Laragon)
+- Git
 
-## Code of Conduct
+> Aplikasi ini tidak membutuhkan build Node.js untuk tampilannya karena aset UI menggunakan Tabler dari CDN.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Langkah Menjalankan
 
-## Security Vulnerabilities
+1. **Clone repository**
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```bash
+   git clone https://github.com/RanggaYudhistyra/Kelolaku.git
+   cd Kelolaku
+   ```
 
-## License
+2. **Install dependency PHP**
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```bash
+   composer install
+   ```
+
+3. **Salin file environment dan generate application key**
+
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
+
+   Di Linux/macOS gunakan `cp .env.example .env`.
+
+4. **Import database**
+
+   Jalankan MySQL/MariaDB, lalu import file `database/sql/db_toko_dump.sql` melalui phpMyAdmin atau terminal:
+
+   ```bash
+   mysql -u root < database/sql/db_toko_dump.sql
+   ```
+
+5. **Sesuaikan konfigurasi `.env`**
+
+   ```env
+   APP_NAME=Kelolaku
+   APP_URL=http://127.0.0.1:8000
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_toko
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+   SESSION_DRIVER=file
+   CACHE_STORE=file
+   QUEUE_CONNECTION=sync
+   ```
+
+   Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` jika konfigurasi MySQL kamu berbeda.
+
+6. **Jalankan aplikasi**
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka `http://127.0.0.1:8000` lalu login melalui halaman `/login`.
+
+   Alternatif jika dijalankan lewat XAMPP: buka `http://localhost/Kelolaku/public`.
+
+> **Catatan:** Tidak perlu menjalankan `php artisan migrate` karena file dump sudah berisi struktur tabel, view, trigger, stored procedure, function, dan data contoh database `db_toko`.
+
+## Basis Data
+
+- **Nama database:** `db_toko`
+- **File dump:** `database/sql/db_toko_dump.sql`
+- Dump database sudah mencakup tabel-tabel utama seperti `role`, `user`, `satuan`, `vendor`, `barang`, `margin_penjualan`, `pengadaan`, `detail_pengadaan`, `penerimaan`, `detail_penerimaan`, `penjualan`, `detail_penjualan`, `retur`, `detail_retur`, dan `kartu_stok`, serta objek SQL pendukung (view, trigger, stored procedure, dan function).
+
+---
+
+Dibuat untuk keperluan Praktikum Pemrograman Basis Data.
